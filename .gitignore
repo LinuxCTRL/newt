@@ -1,0 +1,11 @@
+node_modules
+out
+dist
+*.tgz
+coverage
+*.lcov
+.env
+.env.*
+*.tsbuildinfo
+.idea
+.DS_Store

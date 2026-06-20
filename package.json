@@ -1,0 +1,69 @@
+{
+  "name": "@linuxctrl/newt",
+  "version": "0.1.1",
+  "description": "A universal project scaffold generator — pick language, framework, deps, and go",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "newt": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun run build:lib && bun run build:cli && bun run build:types",
+    "build:lib": "bun build src/index.ts --outfile dist/index.js --target node --format esm && bun build src/index.ts --outfile dist/index.cjs --target node --format cjs",
+    "build:cli": "NODE_ENV=production bun build src/cli/index.ts --outfile dist/cli.js --target node --format esm --define 'process.env.NODE_ENV=\"production\"' && sed -i 's|#!/usr/bin/env bun|#!/usr/bin/env node|' dist/cli.js && sed -i '2{/^\\/\\/ @bun/d}' dist/cli.js",
+    "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly --declaration --outDir dist",
+    "prepublishOnly": "bun run build",
+    "publish": "npm publish --access public",
+    "cli": "bun run src/cli/index.ts",
+    "dev": "bun run src/cli/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^26.0.0",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.9.0",
+    "kleur": "^4.1.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "bun": ">=1.0.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LinuxCTRL/newt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LinuxCTRL/newt/issues"
+  },
+  "homepage": "https://github.com/LinuxCTRL/newt#readme",
+  "keywords": [
+    "scaffold",
+    "generator",
+    "cli",
+    "project-generator",
+    "template"
+  ]
+}
